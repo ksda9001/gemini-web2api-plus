@@ -17,6 +17,12 @@
 
 > **重要：** 本项目是 Gemini 网页服务的非官方桥接层，不是 Google 官方 API。它使用浏览器会话或匿名网页访问，因此上游协议、账号权限和频率限制仍由 Google 决定。请只使用你有权使用的账号和流量。
 
+## 仓库导航与使用边界
+
+本项目是实验性的协议兼容实现，并非 Google 官方 Gemini API 的受支持替代品或额外使用授权。Google 的账号、流量及频率限制仍然适用。不得使用他人的会话、绕过访问限制、规避限额，或将个人订阅用于条款不允许的自动化场景。正式生产和共享服务应优先使用官方 Gemini API。保持本地网关不对外公开；不要泄露会话 Cookie、API Key、状态数据库及真实配置文件。客户端工具实际执行仍由客户端负责，须获得用户明确授权。
+
+源码审阅入口：[gemini_web2api/](gemini_web2api/)、[tests/test_agent_compat.py](tests/test_agent_compat.py)、[pyproject.toml](pyproject.toml)（Python 3.10+）及 [MIT 许可](LICENSE)。测试优先使用 mock 和不含敏感数据的虚拟输入；以下保留现有接口示例及限制，但上游协议和可用性可能变化。
+
 ## 项目定位
 
 `gemini-web2api-plus` 不是只能“发送一段文字”的 Gemini Web wrapper，而是一个 **Agent-first Gemini 网关**。它让同一个 Gemini Web 后端同时服务：
