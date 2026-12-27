@@ -17,6 +17,12 @@
 
 > **Important:** This is an unofficial bridge to Gemini's web service, not an official Google API. It uses a browser session or anonymous web access, so upstream behavior, account access, and rate limits remain controlled by Google. Use it only with accounts and traffic you are authorized to use.
 
+## Repository guide and safe boundaries
+
+Read this project as an experimental compatibility implementation, not a supported or entitled substitute for the official Gemini API. Google's authorization, usage and rate limits still apply. Do not use another person's session, bypass access restrictions, evade limits, or reuse a consumer subscription for automation where its terms do not allow it. Prefer the official Gemini API for production or shared services. Keep the local bridge private; never publish session cookies, API keys, state databases or real configuration files. Client-side tool execution remains the client's responsibility and needs explicit user authorization.
+
+For code review, the main modules are [gemini_web2api/](gemini_web2api/), [tests/test_agent_compat.py](tests/test_agent_compat.py), [pyproject.toml](pyproject.toml) (Python 3.10+), and the [MIT license](LICENSE). Test with mocks and non-sensitive synthetic prompts rather than a real account. Existing interface examples and limitations are documented below; current upstream behavior and availability can change without notice.
+
 ## Why this project?
 
 Most Gemini web wrappers solve one problem: send text to Gemini. `gemini-web2api-plus` is an **Agent-first Gemini gateway**: one backend can serve Codex CLI, Claude Code, Copilot-style agents, chat UIs, OpenAI SDKs, and Google-native clients at the same time.
