@@ -17,6 +17,22 @@
 
 > **Important:** This is an unofficial bridge to Gemini's web service, not an official Google API. It uses a browser session or anonymous web access, so upstream behavior, account access, and rate limits remain controlled by Google. Use it only with accounts and traffic you are authorized to use.
 
+
+## Choosing a first check
+
+- **Purpose:** an unofficial protocol-compatibility gateway, not Gemini's official SDK, not an additional model entitlement, and not a guarantee of upstream account access.
+- **Read-only health:** after configuring your own authorized instance from the documented example, check the local root URL shown in Quick start. A response there proves the HTTP service is listening, not that a model request succeeded.
+- **First model request:** use the ordinary chat-completion example with a model your own upstream account actually supports. Check the response/error and the selected model before configuring an Agent client. Agent protocols have separate setup sections below; matching a wire format does not establish that every tool/streaming behavior works.
+- **Safer defaults:** use local-only access for initial testing and placeholders in examples. Do not commit session material or API credentials. Use only accounts and service access you are permitted to use; do not attempt to evade upstream limits or access controls.
+
+For problems, separate service startup, local authorization, upstream entitlement/availability, and client-protocol compatibility instead of changing several settings at once.
+
+## Repository guide and safe boundaries
+
+Read this project as an experimental compatibility implementation, not a supported or entitled substitute for the official Gemini API. Google's authorization, usage and rate limits still apply. Do not use another person's session, bypass access restrictions, evade limits, or reuse a consumer subscription for automation where its terms do not allow it. Prefer the official Gemini API for production or shared services. Keep the local bridge private; never publish session cookies, API keys, state databases or real configuration files. Client-side tool execution remains the client's responsibility and needs explicit user authorization.
+
+For code review, the main modules are [gemini_web2api/](gemini_web2api/), [tests/test_agent_compat.py](tests/test_agent_compat.py), [pyproject.toml](pyproject.toml) (Python 3.10+), and the [MIT license](LICENSE). Test with mocks and non-sensitive synthetic prompts rather than a real account. Existing interface examples and limitations are documented below; current upstream behavior and availability can change without notice.
+
 ## Why this project?
 
 Most Gemini web wrappers solve one problem: send text to Gemini. `gemini-web2api-plus` is an **Agent-first Gemini gateway**: one backend can serve Codex CLI, Claude Code, Copilot-style agents, chat UIs, OpenAI SDKs, and Google-native clients at the same time.
@@ -71,7 +87,7 @@ docker build -t gemini-web2api .
 docker run -d \
   --name gemini-web2api \
   --restart unless-stopped \
-  -p 8081:8081 \
+  -p 127.0.0.1:8081:8081 \
   -v "$PWD/config.json:/app/config.json:ro" \
   -v gemini-web2api-data:/app/data \
   gemini-web2api

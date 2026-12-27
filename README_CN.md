@@ -17,6 +17,22 @@
 
 > **重要：** 本项目是 Gemini 网页服务的非官方桥接层，不是 Google 官方 API。它使用浏览器会话或匿名网页访问，因此上游协议、账号权限和频率限制仍由 Google 决定。请只使用你有权使用的账号和流量。
 
+
+## 第一次核验：先确定使用路径
+
+- **用途：** 非官方协议兼容网关，不是 Gemini 官方 SDK，不会提供额外模型权益，也不能保证上游账号能够访问所列模型。
+- **本地健康检查：** 按原有示例配置自己的授权实例，访问快速开始中的本地根地址。收到响应仅表示 HTTP 服务启动，不代表模型调用成功。
+- **首次模型请求：** 使用普通聊天接口示例和本人上游账号实际可用的模型。确认返回结果或错误、模型选择，再按下文配置不同 Agent 协议。协议兼容不意味着所有工具与流式特性均可用。
+- **安全默认值：** 初次测试限制为本机访问；示例使用占位值，不提交会话材料或 API 凭据。只使用明确获准的账号和服务权限，不规避上游限额或访问控制。
+
+发生错误时先分别定位服务启动、本地认证、上游权益与可用性、客户端协议兼容，不要一次改动多个配置。
+
+## 仓库导航与使用边界
+
+本项目是实验性的协议兼容实现，并非 Google 官方 Gemini API 的受支持替代品或额外使用授权。Google 的账号、流量及频率限制仍然适用。不得使用他人的会话、绕过访问限制、规避限额，或将个人订阅用于条款不允许的自动化场景。正式生产和共享服务应优先使用官方 Gemini API。保持本地网关不对外公开；不要泄露会话 Cookie、API Key、状态数据库及真实配置文件。客户端工具实际执行仍由客户端负责，须获得用户明确授权。
+
+源码审阅入口：[gemini_web2api/](gemini_web2api/)、[tests/test_agent_compat.py](tests/test_agent_compat.py)、[pyproject.toml](pyproject.toml)（Python 3.10+）及 [MIT 许可](LICENSE)。测试优先使用 mock 和不含敏感数据的虚拟输入；以下保留现有接口示例及限制，但上游协议和可用性可能变化。
+
 ## 项目定位
 
 `gemini-web2api-plus` 不是只能“发送一段文字”的 Gemini Web wrapper，而是一个 **Agent-first Gemini 网关**。它让同一个 Gemini Web 后端同时服务：
@@ -78,7 +94,7 @@ docker build -t gemini-web2api .
 docker run -d \
   --name gemini-web2api \
   --restart unless-stopped \
-  -p 8081:8081 \
+  -p 127.0.0.1:8081:8081 \
   -v "$PWD/config.json:/app/config.json:ro" \
   -v gemini-web2api-data:/app/data \
   gemini-web2api
